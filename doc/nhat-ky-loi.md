@@ -10,21 +10,22 @@
 
 ## 5 ban RTL cua giang vien
 
-| Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
+| Ban | Smoke test (make bug N=..)     | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                                |                                          |
-| 2   |                                |                                          |
-| 3   |                                |                                          |
-| 4   |                                |                                          |
-| 5   |                                |                                          |
+| 1   |  PASS                          |                                          |
+| 2   |  PASS                          |                                          |
+| 3   |  FAIL                          |                                          |
+| 4   |  FAIL                          |                                          |
+| 5   |  PASS                          |                                          |
 
++ Smoke test khong thu backpressure vì resp_ready luon bang 1, va khong gui request lien tuc khi bo nhan dang ban.
 ## Ban 1
 
 - Dong LOI dau tien:
 - Kiem tra nao bat duoc (scoreboard / A1 / A2 / A3 / A4):
 - Tren dang song: thoi diem, tin hieu sai, gia tri:
 - Gia thuyet (dong RTL nao sai, vi sao):
-- Xac nhan:
+- Xac nhan: 
 
 ## Ban 2
 
