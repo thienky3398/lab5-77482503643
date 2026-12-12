@@ -21,7 +21,7 @@
 + Smoke test khong thu backpressure vì resp_ready luon bang 1, va khong gui request lien tuc khi bo nhan dang ban.
 ## Ban 1
 
-- Dong LOI dau tien:
+- Dong LOI dau tien: 
 - Kiem tra nao bat duoc (scoreboard / A1 / A2 / A3 / A4):
 - Tren dang song: thoi diem, tin hieu sai, gia tri:
 - Gia thuyet (dong RTL nao sai, vi sao):
