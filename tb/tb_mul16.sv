@@ -54,7 +54,7 @@ module tb_mul16;
     int unsigned r_bp;
     always @(negedge clk) begin
         r_bp = $urandom;
-        resp_ready = (r_bp[1:0] != 2'b00);   // 3/4 so chu ky san sang
+        resp_ready = (r_bp[1:0] != 2'b00);
 
     end
 
@@ -71,6 +71,7 @@ logic           rst_truoc = 1'b1;
 logic           dang_tinh = 1'b0;
 int             cho = 0;
     int             wr = 0, rd = 0;     // vi tri ghi, vi tri doc
+int cov_bp = 0, cov_cho = 0, cov_b15 = 0, cov_zero = 0, cov_max = 0; 
 
     always @(posedge clk) begin
         if (!rst) begin
@@ -101,6 +102,8 @@ int             cho = 0;
                     cho = cho + 1;
                 end
             end
+	    if (resp_valid && !resp_ready) cov_bp  = cov_bp + 1;
+            if (req_valid && !req_ready)   cov_cho = cov_cho + 1;
             // nhan ket qua
 		if (resp_valid && resp_ready) begin
 			if (rd == wr) begin
@@ -121,6 +124,9 @@ int             cho = 0;
                 	wr = wr + 1;
 			cho = 0;               // thêm
 			dang_tinh = 1'b1;
+			if (b[W-1])                            cov_b15  = cov_b15 + 1;
+			if (a == '0 || b == '0)                cov_zero = cov_zero + 1;
+			if (a == {W{1'b1}} && b == {W{1'b1}})  cov_max  = cov_max + 1;
             	end
 		        giu_truoc = resp_valid && !resp_ready;   // 4c.2
 			p_truoc = p;  
@@ -139,7 +145,6 @@ int             cho = 0;
         repeat (3) @(posedge clk);
         #1;
         rst = 0;
-
         gui(16'd13,    16'd11);
         gui(16'd0,     16'd0);
         gui(16'd1,     16'd1);
@@ -163,6 +168,11 @@ int             cho = 0;
         end
 
         // TODO (buoc 5): in do phu va bao loi neu thieu
+	    $display("Do phu: backpressure %0d, yeu cau phai cho %0d, b[15]=1 %0d, co so 0 %0d, 0xFFFF x 0xFFFF %0d",cov_bp, cov_cho, cov_b15, cov_zero, cov_max);
+    if (cov_bp == 0 || cov_cho == 0 || cov_b15 == 0 || cov_zero == 0 || cov_max == 0) begin
+        errors = errors + 1;
+        $display("LOI: THIEU DO PHU");
+    end
 
         if (n_gui != N + 8) begin
             errors = errors + 1;
