@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // =============================================================
-// Testbench Lab 5 cho mul16 - KHUNG. Sinh vien viet cac phan TODO
+// Testbench Lab 5 cho mul16 - KHUNG. Sinh vien viet cac phan 
 // theo tung buoc cua tai lieu Lab 5. Chay: make sim TB_TOP=tb_mul16
 // =============================================================
 module tb_mul16;
@@ -133,8 +133,7 @@ int cov_bp = 0, cov_cho = 0, cov_b15 = 0, cov_zero = 0, cov_max = 0;
         end
 			rst_truoc = rst; 
     end
-    // TODO (buoc 4): kiem tra giao thuc A1-A4 (trong cung khoi always)
-    // TODO (buoc 5): dem do phu (trong cung khoi always)
+    
 
     // ---------- Chuong trinh chinh ----------
     int t;
@@ -167,7 +166,7 @@ int cov_bp = 0, cov_cho = 0, cov_b15 = 0, cov_zero = 0, cov_max = 0;
             t = t + 1;
         end
 
-        // TODO (buoc 5): in do phu va bao loi neu thieu
+       
 	    $display("Do phu: backpressure %0d, yeu cau phai cho %0d, b[15]=1 %0d, co so 0 %0d, 0xFFFF x 0xFFFF %0d",cov_bp, cov_cho, cov_b15, cov_zero, cov_max);
     if (cov_bp == 0 || cov_cho == 0 || cov_b15 == 0 || cov_zero == 0 || cov_max == 0) begin
         errors = errors + 1;
